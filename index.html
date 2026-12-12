@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#722f37">
+  <title>Nosso Casamento</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p>CONVIDAM PARA SEU CASAMENTO</p>
+      <h1><span>Emily</span><span class="e">&amp;</span><span>Riquelmy</span></h1>
+      <div class="info">
+        <span>08 de Maio de 2027</span>
+        <span>•</span>
+        <span>Ubiratã</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="confirmacao">
+      <div class="titulo">
+        <span>Você é nossa família</span>
+        <h2>Confirme sua presença</h2>
+      </div>
+
+      <form class="form-card" id="form-presenca">
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" required placeholder="Nome completo">
+        </div>
+
+        <div class="campo">
+          <label for="acompanhantes">Quantidade de acompanhantes</label>
+          <select id="acompanhantes" name="acompanhantes">
+            <option value="0">Só eu</option>
+            <option value="1">Eu + 1</option>
+            <option value="2">Eu + 2</option>
+            <option value="3">Eu + 3</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="recado">Observações ou recado</label>
+          <textarea id="recado" name="recado" placeholder="Nomes dos acompanhantes ou uma mensagem..."></textarea>
+        </div>
+
+        <button class="botao" type="submit">Confirmar presença</button>
+      </form>
+      <div class="status" id="status-presenca" role="status"></div>
+    </section>
+
+    <section id="presentes">
+      <div class="titulo">
+        <span>Nos ajude a começar</span>
+        <h2>Lista de presentes</h2>
+      </div>
+
+      <div class="presentes" id="lista-presentes">
+        <article class="presente" data-nome="Café da manhã especial" data-valor="150">
+          <div class="presente-imagem">☕</div>
+          <div class="presente-conteudo">
+            <h3>Café da manhã especial</h3>
+            <p>Uma manhã tranquila e romântica depois do casamento.</p>
+            <span class="valor">R$ 150,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Jantar à luz de velas" data-valor="300">
+          <div class="presente-imagem">🍽️</div>
+          <div class="presente-conteudo">
+            <h3>Jantar à luz de velas</h3>
+            <p>Contribua para uma noite especial dos noivos.</p>
+            <span class="valor">R$ 300,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Lua de mel" data-valor="500">
+          <div class="presente-imagem">✈️</div>
+          <div class="presente-conteudo">
+            <h3>Lua de mel</h3>
+            <p>Ajude a transformar nossa primeira viagem em lembrança para a vida toda.</p>
+            <span class="valor">R$ 500,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Contribuição para a casa" data-valor="1000">
+          <div class="presente-imagem">🏠</div>
+          <div class="presente-conteudo">
+            <h3>Contribuição para a casa</h3>
+            <p>Ajude-nos a mobiliar e decorar nosso novo lar.</p>
+            <span class="valor">R$ 1.000,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Fundo para a lua de mel" data-valor="2000">
+          <div class="presente-imagem">🌙</div>
+          <div class="presente-conteudo">
+            <h3>Fundo para a lua de mel</h3>
+            <p>Contribua para uma viagem inesquecível.</p>
+            <span class="valor">R$ 2.000,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Dia de spa" data-valor="350">
+          <div class="presente-imagem">💆</div>
+          <div class="presente-conteudo">
+            <h3>Dia de spa</h3>
+            <p>Um dia de relaxamento e cuidados especiais.</p>
+            <span class="valor">R$ 350,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Experiência gastronômica" data-valor="450">
+          <div class="presente-imagem">🍽️✨</div>
+          <div class="presente-conteudo">
+            <h3>Experiência gastronômica</h3>
+            <p>Uma refeição inesquecível em um restaurante especial.</p>
+            <span class="valor">R$ 450,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Assinatura de vinhos" data-valor="600">
+          <div class="presente-imagem">🍷</div>
+          <div class="presente-conteudo">
+            <h3>Assinatura de vinhos</h3>
+            <p>Uma seleção de vinhos especiais todo mês.</p>
+            <span class="valor">R$ 600,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Curso de culinária" data-valor="700">
+          <div class="presente-imagem">👩‍🍳</div>
+          <div class="presente-conteudo">
+            <h3>Curso de culinária</h3>
+            <p>Aprenda a cozinhar pratos especiais com um chef.</p>
+            <span class="valor">R$ 700,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Piquenique romântico" data-valor="800">
+          <div class="presente-imagem">🧺</div>
+          <div class="presente-conteudo">
+            <h3>Piquenique romântico</h3>
+            <p>Um dia especial ao ar livre com tudo que temos direito.</p>
+            <span class="valor">R$ 800,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Noite em hotel fazenda" data-valor="900">
+          <div class="presente-imagem">🏕️</div>
+          <div class="presente-conteudo">
+            <h3>Noite em hotel fazenda</h3>
+            <p>Uma experiência relaxante e divertida no campo.</p>
+            <span class="valor">R$ 900,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Passeio de balão" data-valor="1200">
+          <div class="presente-imagem">🎈</div>
+          <div class="presente-conteudo">
+            <h3>Passeio de balão</h3>
+            <p>Uma aventura inesquecível nas alturas.</p>
+            <span class="valor">R$ 1.200,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Dia de aventuras radicais" data-valor="1500">
+          <div class="presente-imagem">🧗‍♂️</div>
+          <div class="presente-conteudo">
+            <h3>Dia de aventuras radicais</h3>
+            <p>Experiências emocionantes para os amantes de adrenalina.</p>
+            <span class="valor">R$ 1.500,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Fim de semana em resort" data-valor="2500">
+          <div class="presente-imagem">🏖️</div>
+          <div class="presente-conteudo">
+            <h3>Fim de semana em resort</h3>
+            <p>Um retiro relaxante com todo conforto.</p>
+            <span class="valor">R$ 2.500,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+
+        <article class="presente" data-nome="Viagem dos sonhos" data-valor="5000">
+          <div class="presente-imagem">🌍</div>
+          <div class="presente-conteudo">
+            <h3>Viagem dos sonhos</h3>
+            <p>Contribua para a viagem que sempre sonhamos.</p>
+            <span class="valor">R$ 5.000,00</span>
+            <button class="botao presente-botao" type="button">Presentear</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pix">
+      <div class="titulo">
+        <span>Receber o carinho</span>
+        <h2>Enviar por PIX</h2>
+      </div>
+
+      <div class="pix-card">
+        <p id="presente-selecionado">Caso não tenha escolhido um presente, você pode enviar o valor que desejar.</p>
+        <div class="qr">QR CODE DEMO</div>
+        <div class="pix-chave" id="pix-chave">00.000.000/0001-00</div>
+        <button class="botao" id="copiar-pix" type="button">Copiar chave PIX</button>
+        <div class="status" id="status-pix" role="status"></div>
+      </div>
+    </section>
+
+    <section id="local">
+      <div class="titulo">
+        <span>Onde vamos celebrar</span>
+        <h2>Local da cerimônia</h2>
+      </div>
+
+      <div class="local-card">
+        <iframe
+          title="Mapa da Igreja Matriz de Ubiratã"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Igreja+Matriz+Ubirat%C3%A3,+Paran%C3%A1&output=embed">
+        </iframe>
+        <div class="local-info">
+          <p>Paróquia Santo Antônio</p>
+          <p>Endereço: Rua Nossa Sra. Aparecida, 567 - Ubiratã-PR</p>
+          <p>Data: 08 de Maio de 2027</p>
+          <p>Horário: 15:30</p>
+          <a class="botao" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Igreja+Matriz+Ubirat%C3%A3,+Paran%C3%A1">
+            Abrir no Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Emily &amp; Riquelmy • Com amor, aguardamos você!
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
