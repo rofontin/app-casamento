@@ -138,29 +138,28 @@ function configurarBotoesPix(carregando) {
   });
 }
 
-function restaurarBotaoPresentear() {
-  document.querySelectorAll(".presente-pix").forEach((painel) => {
-    const card = painel.closest(".presente");
-    const conteudo = card?.querySelector(".presente-conteudo");
+const modalPix = document.querySelector("#modal-pix");
+const tituloModalPix = document.querySelector("#modal-pix-titulo");
+const chaveModalPix = modalPix.querySelector(".pix-chave");
+const canvasPix = modalPix.querySelector("#pix-codigo-qr");
+const statusQrPix = modalPix.querySelector("#status-qr-pix");
+const qrPixFixo = document.querySelector("#qr-pix-fixo");
+const statusPix = document.querySelector("#status-pix");
+const codigoPixFixo = document.querySelector("#pix-chave").textContent.trim();
 
-    painel.remove();
-
-    if (conteudo && !conteudo.querySelector(".presente-botao")) {
-      const botao = document.createElement("button");
-      botao.className = "botao presente-botao";
-      botao.type = "button";
-      botao.textContent = "Presentear";
-      botao.disabled = !card.dataset.pix;
-
-      if (!card.dataset.pix) botao.textContent = "PIX indisponível";
-
-      conteudo.appendChild(botao);
-      botao.addEventListener("click", () => abrirPix(botao));
-    }
+function gerarQrPix(elemento, codigoPix) {
+  elemento.textContent = "";
+  new QRCode(elemento, {
+    text: codigoPix,
+    width: 240,
+    height: 240,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
   });
 }
 
-function abrirPix(botao) {
+async function abrirPix(botao) {
   const card = botao.closest(".presente");
   const nome = card.dataset.nome;
   const valor = Number(card.dataset.valor);
@@ -168,18 +167,30 @@ function abrirPix(botao) {
 
   if (!codigoPix) return;
 
-  restaurarBotaoPresentear();
+  tituloModalPix.textContent = `${nome} — R$ ${valor.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+  chaveModalPix.textContent = codigoPix;
+  modalPix.querySelector(".copiar-pix-card").textContent = "Copiar código PIX";
+  canvasPix.textContent = "";
+  canvasPix.hidden = true;
+  statusQrPix.hidden = true;
+  modalPix.showModal();
 
-  const painelPix = document.createElement("div");
-  painelPix.className = "presente-pix ativo";
-  painelPix.innerHTML = `
-    <strong>${nome} — R$ ${valor.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong>
-    <div class="pix-chave">${codigoPix}</div>
-    <button class="botao copiar-pix-card" type="button">Copiar código PIX</button>
-  `;
+  try {
+    gerarQrPix(canvasPix, codigoPix);
+    canvasPix.hidden = false;
+  } catch (erro) {
+    console.error("Erro ao gerar QR Code PIX:", erro);
+    statusQrPix.textContent = "Não foi possível gerar o QR Code. Você ainda pode copiar o código PIX.";
+    statusQrPix.hidden = false;
+  }
+}
 
-  botao.insertAdjacentElement("beforebegin", painelPix);
-  botao.remove();
+try {
+  gerarQrPix(qrPixFixo, codigoPixFixo);
+} catch (erro) {
+  console.error("Erro ao gerar QR Code PIX fixo:", erro);
+  statusPix.textContent = "Não foi possível gerar o QR Code. Você ainda pode copiar o código PIX.";
+  statusPix.style.display = "block";
 }
 
 document.querySelectorAll(".presente-botao").forEach((botao) => {
@@ -187,3 +198,66 @@ document.querySelectorAll(".presente-botao").forEach((botao) => {
 });
 
 carregarCodigosPix();
+
+const listaPresentes = document.querySelector("#lista-presentes");
+const botaoAnterior = document.querySelector(".carrossel-anterior");
+const botaoProximo = document.querySelector(".carrossel-proximo");
+const indicadores = document.querySelector(".carrossel-indicadores");
+const cardsPresentes = Array.from(listaPresentes?.querySelectorAll(".presente") || []);
+
+function quantidadeVisivel() {
+  return 2;
+}
+
+function criarIndicadores() {
+  if (!indicadores) return;
+
+  indicadores.innerHTML = "";
+  const quantidadeIndicadores = Math.ceil(cardsPresentes.length / quantidadeVisivel());
+
+  for (let indice = 0; indice < quantidadeIndicadores; indice++) {
+    const indicador = document.createElement("button");
+    indicador.className = "carrossel-indicador";
+    indicador.type = "button";
+    indicador.setAttribute("aria-label", `Ir para o grupo ${indice + 1}`);
+    indicador.addEventListener("click", () => {
+      const card = cardsPresentes[indice * quantidadeVisivel()];
+      card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+    });
+    indicadores.appendChild(indicador);
+  }
+
+  atualizarIndicador();
+}
+
+function atualizarIndicador() {
+  if (!indicadores || cardsPresentes.length === 0) return;
+
+  const primeiroCard = cardsPresentes[0];
+  const larguraCard = primeiroCard.getBoundingClientRect().width;
+  const grupo = Math.round(listaPresentes.scrollLeft / (larguraCard + 14));
+  const indice = Math.min(
+    Math.floor(grupo / quantidadeVisivel()),
+    indicadores.children.length - 1
+  );
+
+  Array.from(indicadores.children).forEach((indicador, indiceIndicador) => {
+    indicador.classList.toggle("ativo", indiceIndicador === indice);
+  });
+}
+
+function moverCarrossel(direcao) {
+  if (!listaPresentes) return;
+  const primeiroCard = cardsPresentes[0];
+  if (!primeiroCard) return;
+
+  const deslocamento = (primeiroCard.getBoundingClientRect().width + 14) * quantidadeVisivel() * direcao;
+  listaPresentes.scrollBy({ left: deslocamento, behavior: "smooth" });
+}
+
+botaoAnterior?.addEventListener("click", () => moverCarrossel(-1));
+botaoProximo?.addEventListener("click", () => moverCarrossel(1));
+listaPresentes?.addEventListener("scroll", atualizarIndicador);
+window.addEventListener("resize", criarIndicadores);
+
+criarIndicadores();

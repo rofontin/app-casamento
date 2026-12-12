@@ -59,7 +59,9 @@
         <h2>Lista de presentes</h2>
       </div>
 
-      <div class="presentes" id="lista-presentes">
+      <div class="carrossel-presentes">
+        <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Presentes anteriores">‹</button>
+        <div class="presentes" id="lista-presentes">
         <article class="presente" data-nome="Café da manhã especial" data-valor="150">
           <div class="presente-imagem">☕</div>
           <div class="presente-conteudo">
@@ -209,6 +211,9 @@
             <button class="botao presente-botao" type="button">Presentear</button>
           </div>
         </article>
+        </div>
+        <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximos presentes">›</button>
+        <div class="carrossel-indicadores" aria-label="Indicadores do carrossel"></div>
       </div>
     </section>
 
@@ -220,9 +225,9 @@
 
       <div class="pix-card">
         <p id="presente-selecionado">Caso não tenha escolhido um presente, você pode enviar o valor que desejar.</p>
-        <div class="qr">QR CODE DEMO</div>
-        <div class="pix-chave" id="pix-chave">00.000.000/0001-00</div>
-        <button class="botao" id="copiar-pix" type="button">Copiar chave PIX</button>
+        <div class="qr" id="qr-pix-fixo" role="img" aria-label="QR Code Pix fixo"></div>
+        <div class="pix-chave" id="pix-chave">00020126580014BR.GOV.BCB.PIX0136ec31c7c5-5f0e-40e4-88bb-c2a184b601155204000053039865802BR5925Riquelmy de Oliveira Font6009SAO PAULO62140510kyXH7ojIa463040D07</div>
+        <button class="botao copiar-pix-card" id="copiar-pix" type="button">Copiar código PIX</button>
         <div class="status" id="status-pix" role="status"></div>
       </div>
     </section>
@@ -257,6 +262,22 @@
     Emily &amp; Riquelmy • Com amor, aguardamos você!
   </footer>
 
+  <dialog class="pix-modal" id="modal-pix" aria-labelledby="modal-pix-titulo">
+    <div class="pix-modal-conteudo">
+      <form method="dialog">
+        <button class="pix-modal-fechar" type="submit" aria-label="Fechar">×</button>
+      </form>
+      <span class="pix-modal-etiqueta">Presente escolhido</span>
+      <h2 id="modal-pix-titulo"></h2>
+      <p>Escaneie o QR Code ou copie o código para pagar pelo seu banco.</p>
+      <div class="pix-modal-qr" id="pix-codigo-qr" role="img" aria-label="QR Code Pix deste presente" hidden></div>
+      <p class="pix-modal-status" id="status-qr-pix" role="status" hidden></p>
+      <div class="pix-chave"></div>
+      <button class="botao copiar-pix-card" type="button">Copiar código PIX</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>

@@ -140,48 +140,112 @@ textarea { min-height: 110px; resize: vertical; }
 .botao:hover { background: var(--marsala-escuro); transform: translateY(-1px); }
 .botao:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
-.presentes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  max-height: 600px;
-  overflow-y: auto;
-  padding: 4px 10px 4px 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--marsala) var(--creme);
+.carrossel-presentes {
+  position: relative;
+  max-width: 820px;
+  margin: auto;
 }
 
-.presentes::-webkit-scrollbar { width: 10px; }
-.presentes::-webkit-scrollbar-track { background: var(--creme); border-radius: 999px; }
-.presentes::-webkit-scrollbar-thumb { background: var(--marsala); border-radius: 999px; }
+.presentes {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 18px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.presentes::-webkit-scrollbar { display: none; }
 
 .presente {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 14px) / 2);
   background: var(--branco);
   border: 1px solid var(--borda);
   border-radius: 14px;
   overflow: hidden;
+  scroll-snap-align: start;
 }
 
 .presente-imagem {
-  height: 150px;
+  flex: 0 0 125px;
+  height: 125px;
   display: grid;
   place-items: center;
   background: #ece7dc;
   font-size: 50px;
 }
 
-.presente-conteudo { padding: 16px; }
-.presente h3 { margin: 0 0 6px; font-size: 20px; font-weight: 400; }
+.presente-conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 13px;
+}
+.presente h3 { margin: 0 0 6px; font-size: 18px; font-weight: 400; }
 .presente p { min-height: 38px; margin: 0 0 12px; color: #686b62; line-height: 1.4; font-size: 14px; }
 .valor { display: block; margin-bottom: 12px; color: var(--marsala-escuro); font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
 
 .presente .botao {
   width: 100%;
+  margin-top: auto;
   padding: 11px 16px;
   font-size: 14px;
 }
 
-.pix-card { text-align: center; }
+.carrossel-seta {
+  position: absolute;
+  z-index: 2;
+  top: 210px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--marsala);
+  box-shadow: 0 8px 24px rgba(74, 28, 35, .18);
+  font-family: Georgia, serif;
+  font-size: 34px;
+  line-height: 40px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.carrossel-seta:hover {
+  background: var(--marsala);
+  color: var(--branco);
+}
+
+.carrossel-anterior { left: -22px; }
+.carrossel-proximo { right: -22px; }
+
+.carrossel-indicadores {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  min-height: 10px;
+}
+
+.carrossel-indicador {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #d4cbc0;
+  padding: 0;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.carrossel-indicador.ativo {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--marsala);
+}
+
+.pix-card { max-width: 600px; text-align: center; }
 .pix-chave {
   word-break: break-all;
   margin: 18px 0;
@@ -192,6 +256,73 @@ textarea { min-height: 110px; resize: vertical; }
   font-family: Arial, sans-serif;
 }
 
+.pix-modal {
+  width: min(460px, calc(100% - 32px));
+  max-width: none;
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  color: var(--texto);
+  background: var(--branco);
+  box-shadow: 0 20px 70px rgba(35, 18, 20, .28);
+}
+
+.pix-modal::backdrop { background: rgba(36, 24, 24, .62); }
+
+.pix-modal-conteudo {
+  position: relative;
+  padding: 36px 28px 28px;
+  text-align: center;
+}
+
+.pix-modal-conteudo form { margin: 0; }
+
+.pix-modal-fechar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--marsala-escuro);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pix-modal-etiqueta {
+  color: var(--ouro);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.pix-modal h2 {
+  margin: 10px 0;
+  color: var(--marsala-escuro);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.pix-modal p { line-height: 1.5; }
+.pix-modal .pix-chave { max-height: 150px; overflow-y: auto; font-size: 13px; }
+.pix-modal .copiar-pix-card { width: 100%; }
+
+.pix-modal-qr {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  margin: 18px auto;
+  background: white;
+}
+
+.pix-modal-qr img { display: block; width: 100%; height: auto; }
+
+.pix-modal-qr[hidden],
+.pix-modal-status[hidden] { display: none; }
+
+.pix-modal-status { color: var(--marsala-escuro); }
+
 .qr {
   width: 210px;
   max-width: 70%;
@@ -199,13 +330,13 @@ textarea { min-height: 110px; resize: vertical; }
   margin: 16px auto;
   display: grid;
   place-items: center;
-  border: 12px solid white;
-  outline: 1px solid var(--borda);
-  background: repeating-linear-gradient(45deg, #222 0 8px, white 8px 16px);
-  color: white;
-  text-shadow: 0 1px 3px #000;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
+  background: white;
+}
+
+.qr img, .qr canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .status {
@@ -226,7 +357,7 @@ footer {
 }
 
 .local-card {
-  max-width: 680px;
+  max-width: 600px;
   margin: auto;
   overflow: hidden;
   border: 1px solid var(--borda);
@@ -249,34 +380,14 @@ footer {
 
 .local-info p { margin: 0 0 16px; }
 
-.presente-pix {
-  display: none;
-  margin-top: 16px;
-  border: 1px dashed var(--borda);
-  border-radius: 12px;
-  background: var(--creme);
-  padding: 14px;
-  text-align: center;
-}
-
-.presente-pix.ativo { display: block; }
-
-.presente-pix strong {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--marsala-escuro);
-}
-
-.presente-pix .pix-chave {
-  margin: 10px 0;
-  padding: 10px;
-  font-size: 12px;
-}
-
 @media (max-width: 800px) {
   main { padding: 60px 16px; }
   section { margin-bottom: 60px; }
-  .grid, .presentes { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
   .form-card, .pix-card, .local-card { padding: 22px 18px; }
-  .presente-imagem { height: 130px; }
+  .presente-imagem { height: 110px; flex-basis: 110px; }
+  .carrossel-seta { top: 165px; width: 38px; height: 38px; line-height: 34px; }
+  .carrossel-anterior { left: -8px; }
+  .carrossel-proximo { right: -8px; }
+  .pix-modal-conteudo { padding: 34px 20px 22px; }
 }
