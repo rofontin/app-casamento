@@ -27,7 +27,7 @@ button, input, select, textarea { font: inherit; }
   color: white;
   background:
     linear-gradient(rgba(52, 56, 47, .45), rgba(52, 56, 47, .55)),
-    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85") center/cover;
+    url(../images/fundo-casamento2.jpeg) center 15%/cover;
   padding: 40px 20px;
 }
 
